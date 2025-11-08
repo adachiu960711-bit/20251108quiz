@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>線上測驗系統</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        #quiz-box { width: 80%; margin: 0 auto; }
+        .option { display: block; margin: 10px 0; padding: 10px; width: 200px; margin-left: auto; margin-right: auto; cursor: pointer; }
+        #next-btn { margin-top: 20px; padding: 10px 20px; cursor: pointer; }
+        #result { font-size: 1.2em; font-weight: bold; color: green; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>p5.js 線上測驗</h1>
+    <div id="quiz-box">
+        <p id="question"></p>
+        <div id="options"></div>
+        <button id="next-btn">下一題</button>
+        <p id="progress"></p>
+    </div>
+    <div id="result"></div>
+
+    <script>
+        // 題庫（直接放在 JS 內）
+        const questions = [
+            {question:"p5.js中,哪個函數在程式開始時只運行一次?", options:["setup()","draw()","preload()","mousePressed()"], answer:"A"},
+            {question:"哪個函數會不斷重複執行,用於繪製畫面?", options:["setup()","draw()","mouseClicked()","keyTyped()"], answer:"B"},
+            {question:"用於載入外部檔案(如圖片或CSV)的函數是?", options:["createCanvas()","background()","preload()","fill()"], answer:"C"},
+            {question:"設定畫布大小的函數是?", options:["setSize()","canvas()","createCanvas()","window()"], answer:"C"},
+            {question:"改變圖形填充顏色的函數是?", options:["fill()","stroke()","rect()","color()"], answer:"A"},
+            {question:"p5.js的畫布原點(0,0)在哪個位置?", options:["左上角","右下角","中心","左下角"], answer:"A"},
+            {question:"哪個函數用於設定筆畫顏色?", options:["line()","stroke()","fill()","rect()"], answer:"B"},
+            {question:"如果要畫一個圓形，應該使用哪個函數?", options:["circle()","ellipse()","rect()","square()"], answer:"B"},
+            {question:"在p5.js中，background()的功能是?", options:["設定背景顏色","設定邊框粗細","設定畫布大小","繪製線條"], answer:"A"},
+            {question:"滑鼠點擊時觸發的函數是哪個?", options:["mouseClicked()","keyPressed()","draw()","setup()"], answer:"A"},
+            {question:"程式中若要設定文字大小，使用哪個函數?", options:["setTextSize()","textSize()","fontSize()","textStyle()"], answer:"B"},
+            {question:"下列哪個函數可以在畫布上繪製線段?", options:["rect()","line()","circle()","stroke()"], answer:"B"},
+            {question:"要讓畫布背景持續更新以產生動畫效果，應該將程式放在哪個函數中?", options:["setup()","draw()","preload()","noLoop()"], answer:"B"},
+            {question:"若想在按鍵按下時觸發事件，應使用哪個函數?", options:["mousePressed()","keyPressed()","draw()","setup()"], answer:"B"},
+            {question:"p5.js 中的顏色模式可用哪個函數設定?", options:["setColor()","colorMode()","fill()","background()"], answer:"B"}
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function showQuestion() {
+            if (currentQuestion >= questions.length) {
+                document.getElementById('quiz-box').style.display = 'none';
+                document.getElementById('result').innerText =
+                    `🎉 你答對 ${score} / ${questions.length} 題（得分 ${Math.round(score / questions.length * 100)} 分）`;
+                return;
+            }
+
+            const q = questions[currentQuestion];
+            document.getElementById('question').innerText = q.question;
+
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = '';
+
+            ['A','B','C','D'].forEach((letter, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option';
+                btn.innerText = `${letter}. ${q.options[i]}`;
+                btn.onclick = () => checkAnswer(letter);
+                optionsDiv.appendChild(btn);
+            });
+
+            document.getElementById('progress').innerText =
+                `第 ${currentQuestion + 1} 題 / 共 ${questions.length} 題`;
+        }
+
+        function checkAnswer(selected) {
+            if (selected === questions[currentQuestion].answer) {
+                score++;
+            }
+            currentQuestion++;
+            showQuestion();
+        }
+
+        document.getElementById('next-btn').onclick = () => {
+            currentQuestion++;
+            showQuestion();
+        };
+
+        // 開始第一題
+        showQuestion();
+    </script>
+</body>
+</html>
